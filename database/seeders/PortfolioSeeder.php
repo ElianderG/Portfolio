@@ -43,6 +43,35 @@ class PortfolioSeeder extends Seeder
                 'stack' => ['Laravel', 'Blade', 'Alpine.js', 'Tailwind CSS', 'MySQL'],
                 'sort_order' => 2,
             ],
+            [
+                'title' => 'Artopulis',
+                'slug' => 'artopulis',
+                'category' => 'profissional',
+                'summary' => 'Rede social para artistas em que cada obra entra num distrito da linguagem e o portfólio pode ser público, privado ou por link.',
+                'description' => "A cidade organiza a arte por distrito. Imagem, palavra e som já recebem publicações; as outras linguagens aparecem como em breve. A pessoa cria a conta, publica a obra e escolhe quem pode ver.\n\nO produto está em Laravel 13, com a interface em Vue 3, TypeScript e Inertia, autenticação por sessão e Google, e MySQL.",
+                'url' => 'https://artopulis.elianderg.tech/',
+                'repository_url' => null,
+                'image' => '/projects/artopulis.jpg',
+                'images' => null,
+                'stack' => ['Laravel', 'Vue.js', 'Inertia', 'TypeScript', 'Tailwind CSS', 'MySQL'],
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'Rescue Group Beyond',
+                'slug' => 'rescue-group-beyond',
+                'category' => 'entretenimento',
+                'summary' => 'Jogo de nave vertical sobre o mar. A fase acompanha a música, com foco, graze e um chefe de spellcard.',
+                'description' => "O protótipo jogável é a fase 1, de cerca de cinco minutos: ondas de inimigos, miniboss e chefe. Dá para repetir um trecho no modo prática, e até três pessoas jogam na mesma tela, cada uma no seu campo.\n\nO jogo está em Unity 6, escrito em C#. As balas vêm de um pool para a tela aguentar centenas delas ao mesmo tempo.",
+                'url' => null,
+                'repository_url' => 'https://github.com/ElianderG/Rescue-Group-Beyond',
+                'image' => '/projects/rescue-group-beyond.jpg',
+                'images' => [
+                    ['src' => '/projects/rescue-group-beyond.jpg', 'alt' => 'Naves do Rescue Group Beyond sobre o mar'],
+                    ['src' => '/projects/rescue-group-beyond-pilotos.jpg', 'alt' => 'As três pilotos e as naves do Rescue Group Beyond'],
+                ],
+                'stack' => ['Unity', 'C#'],
+                'sort_order' => 4,
+            ],
         ];
 
         Project::query()
