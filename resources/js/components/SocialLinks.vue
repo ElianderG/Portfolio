@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { mailHref } from '../contact';
 import SocialIcon from './SocialIcon.vue';
 
 const props = defineProps({
@@ -36,7 +37,7 @@ const networks = computed(() => [
         key: 'mail',
         label: 'E-mail',
         hint: props.profile.email,
-        href: `mailto:${props.profile.email}`,
+        href: mailHref(props.profile.email),
     },
 ]);
 

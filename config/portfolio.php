@@ -24,7 +24,9 @@ return [
 
     'description' => 'Desenvolvedor full stack em PHP e Laravel. Aplicações web completas, da interface ao deploy.',
 
-    'email' => 'eliandergomes@gmail.com',
+    'email' => env('CONTACT_EMAIL', 'eliandergomes@gmail.com'),
+
+    'whatsapp' => env('CONTACT_WHATSAPP'),
 
     'linkedin' => 'https://www.linkedin.com/in/eliander-gomes-da-silveira-a1a957161/',
 

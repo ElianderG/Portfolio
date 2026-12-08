@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import SocialIcon from '../components/SocialIcon.vue';
 import SocialLinks from '../components/SocialLinks.vue';
+import { mailHref, whatsappHref } from '../contact';
 
 const props = defineProps({
     profile: {
@@ -60,6 +61,8 @@ const projectGroups = computed(() => [
     },
 ]);
 
+const mailLink = computed(() => mailHref(props.profile.email));
+const whatsappLink = computed(() => whatsappHref(props.profile.whatsapp));
 const givenName = computed(() => props.profile.name.split(' ')[0]);
 const familyName = computed(() => props.profile.name.split(' ').slice(1).join(' '));
 </script>
@@ -215,15 +218,27 @@ const familyName = computed(() => props.profile.name.split(' ').slice(1).join(' 
                     Se quiser falar de um projeto, é por aqui.
                 </h2>
                 <p class="mt-4 max-w-lg leading-relaxed text-muted">
-                    O e-mail chega direto. No LinkedIn, GitHub e Instagram dá para ver o trabalho e o dia a dia.
+                    O e-mail e o WhatsApp chegam direto. No LinkedIn, GitHub e Instagram dá para ver o trabalho e o dia a dia.
                 </p>
-                <a
-                    class="mt-8 inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 font-medium text-paper transition hover:bg-ink"
-                    :href="`mailto:${profile.email}`"
-                >
-                    <SocialIcon name="mail" />
-                    {{ profile.email }}
-                </a>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a
+                        v-if="whatsappLink"
+                        class="inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 font-medium text-paper transition hover:bg-ink"
+                        :href="whatsappLink"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                    >
+                        <SocialIcon name="whatsapp" />
+                        Chamar no WhatsApp
+                    </a>
+                    <a
+                        class="inline-flex items-center gap-3 rounded-full border border-line px-5 py-3 font-medium transition hover:border-accent hover:text-accent"
+                        :href="mailLink"
+                    >
+                        <SocialIcon name="mail" />
+                        {{ profile.email }}
+                    </a>
+                </div>
                 <div class="mt-8">
                     <SocialLinks :profile="profile" />
                 </div>
