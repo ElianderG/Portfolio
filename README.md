@@ -30,7 +30,7 @@ php artisan db:seed
 
 Um projeto entra em **Profissionais** com `category` `profissional` e em **Entretenimento** com `entretenimento`. A imagem do card é `image`. As outras telas ficam em `images` e só aparecem na página do projeto. Os arquivos vão em `public/projects`.
 
-Uma capacidade marcada em `$featured` aparece em destaque. A ordem desses destaques também está em `featuredOrder`, em `resources/js/pages/Home.vue`.
+Uma capacidade marcada em `$featured` aparece em destaque na matriz de stack. Os quatro primeiros nomes de `featuredOrder`, em `resources/js/pages/Home.vue`, também entram no fato "Foco" do topo.
 
 ## Testes
 

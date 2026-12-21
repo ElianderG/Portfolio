@@ -59,7 +59,30 @@ class PortfolioTest extends TestCase
                 ->component('Projects/Show')
                 ->where('project.title', 'Glowing Star')
                 ->where('project.slug', 'glowing-star')
+                ->where('next', null)
                 ->missing('project.sort_order')
+            );
+    }
+
+    public function test_project_page_links_the_next_project(): void
+    {
+        $first = Project::factory()->create([
+            'title' => 'Primeiro',
+            'slug' => 'primeiro',
+            'sort_order' => 1,
+        ]);
+
+        Project::factory()->create([
+            'title' => 'Segundo',
+            'slug' => 'segundo',
+            'sort_order' => 2,
+        ]);
+
+        $this->get(route('projects.show', $first))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('next.title', 'Segundo')
+                ->where('next.href', route('projects.show', 'segundo'))
             );
     }
 

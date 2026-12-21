@@ -53,7 +53,7 @@ const items = computed(() => (
         <a
             v-for="item in items"
             :key="item.key"
-            class="grid size-10 place-items-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
+            class="grid size-10 place-items-center rounded-full border border-line text-muted transition hover:border-ink hover:text-ink"
             :href="item.href"
             :aria-label="item.key === 'mail' ? item.hint : item.label"
             :rel="item.href.startsWith('http') ? 'noopener noreferrer' : undefined"
@@ -63,22 +63,25 @@ const items = computed(() => (
         </a>
     </div>
 
-    <div v-else class="grid gap-3 sm:grid-cols-3">
+    <div v-else class="divide-y divide-line border-y border-line">
         <a
             v-for="item in items"
             :key="item.key"
-            class="group flex items-center gap-4 rounded-2xl border border-line bg-paper/40 px-4 py-4 transition hover:border-accent/60 hover:bg-white/5"
+            class="group flex items-center justify-between gap-4 py-4 transition hover:text-ink"
             :href="item.href"
             rel="noopener noreferrer"
             target="_blank"
         >
-            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent transition group-hover:bg-accent group-hover:text-paper">
-                <SocialIcon :name="item.key" />
+            <span class="flex items-center gap-4">
+                <span class="grid size-10 shrink-0 place-items-center rounded-full border border-line text-muted transition group-hover:border-ink group-hover:text-ink">
+                    <SocialIcon :name="item.key" />
+                </span>
+                <span>
+                    <span class="block font-medium">{{ item.label }}</span>
+                    <span class="mt-0.5 block text-sm text-muted">{{ item.hint }}</span>
+                </span>
             </span>
-            <span>
-                <span class="block font-medium">{{ item.label }}</span>
-                <span class="mt-0.5 block text-sm text-muted">{{ item.hint }}</span>
-            </span>
+            <span class="font-mono text-xs tracking-[0.16em] text-muted uppercase transition group-hover:text-ink">Abrir</span>
         </a>
     </div>
 </template>
