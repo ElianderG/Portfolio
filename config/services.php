@@ -28,6 +28,15 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'labirinto' => [
+        'google_client_ids' => array_values(array_filter(array_map(
+            trim(...),
+            explode(',', (string) env('LABIRINTO_GOOGLE_CLIENT_IDS', '')),
+        ))),
+        'revenuecat_segredo' => env('LABIRINTO_REVENUECAT_SEGREDO'),
+        'aceitar_sandbox' => (bool) env('LABIRINTO_ACEITAR_SANDBOX', false),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

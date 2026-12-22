@@ -32,5 +32,8 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="LABIRINTO_GOOGLE_CLIENT_IDS" value="cliente-de-teste"/>
+        <env name="LABIRINTO_REVENUECAT_SEGREDO" value="segredo-de-teste"/>
+        <env name="LABIRINTO_ACEITAR_SANDBOX" value="false"/>
     </php>
 </phpunit>

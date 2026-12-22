@@ -42,6 +42,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'jogador' => [
+            'driver' => 'jogador-token',
+        ],
     ],
 
     /*
