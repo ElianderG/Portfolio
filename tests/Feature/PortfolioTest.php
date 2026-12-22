@@ -90,4 +90,14 @@ class PortfolioTest extends TestCase
     {
         $this->get('/projetos/nao-existe')->assertNotFound();
     }
+
+    public function test_labirinto_minado_privacy_policy_page_is_reachable(): void
+    {
+        $this->get(route('labirintominado.privacy'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('LabirintoMinado/Politica')
+                ->where('updatedAt', '22 de dezembro de 2026')
+            );
+    }
 }
