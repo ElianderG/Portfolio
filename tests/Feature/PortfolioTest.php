@@ -109,4 +109,14 @@ class PortfolioTest extends TestCase
                 ->component('LabirintoMinado/ApagarConta')
             );
     }
+
+    public function test_labirinto_minado_terms_page_is_reachable(): void
+    {
+        $this->get(route('labirintominado.terms'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('LabirintoMinado/Termos')
+                ->where('updatedAt', '22 de dezembro de 2026')
+            );
+    }
 }
