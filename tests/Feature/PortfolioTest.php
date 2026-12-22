@@ -100,4 +100,13 @@ class PortfolioTest extends TestCase
                 ->where('updatedAt', '22 de dezembro de 2026')
             );
     }
+
+    public function test_labirinto_minado_account_deletion_page_is_reachable(): void
+    {
+        $this->get(route('labirintominado.delete-account'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('LabirintoMinado/ApagarConta')
+            );
+    }
 }

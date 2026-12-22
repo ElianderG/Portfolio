@@ -27,11 +27,11 @@ class ProgressoController extends Controller
 
         $versao = $request->input('versao');
         $dados = $request->input('dados');
-        if (! is_int($versao) || ! is_array($dados)) {
+        if (! is_numeric($versao) || (int) $versao != $versao || (int) $versao < 0 || ! is_array($dados)) {
             throw new LabirintoException(400, 'pedido_invalido');
         }
 
-        return response()->json($contas->salvar($jogador, $versao, $dados));
+        return response()->json($contas->salvar($jogador, (int) $versao, $dados));
     }
 
     private function jogador(Request $request): Jogador

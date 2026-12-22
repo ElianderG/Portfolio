@@ -149,8 +149,9 @@ const email = computed(() => usePage().props.profile.email);
                     </h2>
                     <p class="text-muted">
                         Você pode confirmar tratamento, acessar, corrigir, pedir exclusão, revogar consentimentos e solicitar portabilidade,
-                        quando aplicável. Use <strong class="font-medium text-ink">Apagar conta</strong> no app (e a página web indicada no app,
-                        quando disponível) ou escreva para
+                        quando aplicável. Use <strong class="font-medium text-ink">Apagar conta</strong> no app ou a página
+                        <a class="text-ink underline decoration-line underline-offset-4 hover:decoration-ink" href="/labirintominado/apagar-conta">/labirintominado/apagar-conta</a>,
+                        ou escreva para
                         <a class="text-ink underline decoration-line underline-offset-4 hover:decoration-ink" :href="`mailto:${email}?subject=Labirinto%20Minado%20%E2%80%94%20exclus%C3%A3o%20de%20dados`">{{ email }}</a>
                         com o assunto “Labirinto Minado — exclusão de dados”.
                     </p>

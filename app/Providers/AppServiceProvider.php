@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Jogador;
 use App\Models\SessaoJogador;
+use App\Policies\JogadorPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
             return $sessao?->jogador;
         });
 
+        Gate::policy(Jogador::class, JogadorPolicy::class);
         Gate::define('usar-conta-do-jogo', fn ($user) => $user instanceof Jogador);
 
         RateLimiter::for('labirinto-login', function (Request $request) {

@@ -3,6 +3,7 @@
 use App\Http\Middleware\GarantirContaDoJogo;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\VerificarWebhookRevenueCat;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -34,6 +35,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AuthenticationException $e, Request $request) {
             if ($request->is('api/labirinto/*')) {
                 return response()->json(['erro' => 'sem_sessao'], 401);
+            }
+        });
+
+        $exceptions->render(function (AuthorizationException $e, Request $request) {
+            if ($request->is('api/labirinto/*')) {
+                return response()->json(['erro' => 'sem_permissao'], 403);
             }
         });
     })->create();
